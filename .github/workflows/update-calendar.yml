@@ -63,4 +63,6 @@ jobs:
               --head "$branch" --base main)
             pr_number=$(basename "$pr_url")
           fi
-          gh pr merge --auto --merge "$pr_number"
+          # --auto errors when the PR is already mergeable (no required checks), so merge directly then.
+          gh pr merge --auto --merge --delete-branch "$pr_number" \
+            || gh pr merge --merge --delete-branch "$pr_number"
