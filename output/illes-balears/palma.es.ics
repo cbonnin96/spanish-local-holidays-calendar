@@ -115,4 +115,116 @@ UID:b9d80512-64ed-5a0e-b281-2f1b76a8098e@spanish-local-holidays-calendar
 DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2026
  /
 END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Año Nuevo (regional)
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+UID:d51ff902-d17d-5088-a6b0-5db8b776fccf@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Epifanía del Señor (regional)
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+UID:134844a4-e182-56ea-ba11-62d61fb924b2@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:San Sebastián (local)
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+UID:a812dcf4-b147-5d22-ba1b-689a0bd0952f@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Día de las Illes Balears (regional)
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+UID:25d542cc-17ea-519b-a0aa-3f0189bf5a6b@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Jueves Santo (regional)
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+UID:6083c1ec-fde0-5db5-8acb-5a56df9f0314@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Viernes Santo (regional)
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+UID:aadddd26-7c74-5684-a358-a09467c9fbae@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Lunes de Pascua (regional)
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+UID:8fe8241e-ed4a-534f-9b39-2329fdad6b0e@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Fiesta del Trabajo (regional)
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+UID:65430fbd-f4c4-58ee-be29-d05ea57184fe@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:San Juan (local)
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+UID:96a5a7a1-cda5-5889-aa5b-a6e7b2cc457f@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Fiesta Nacional (regional)
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+UID:bb4a9900-8a5b-5f2e-80c6-bc541faa581a@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Todos los Santos (regional)
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+UID:5d342be6-422f-5d3a-9019-18c3c56e6619@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Día de la Constitución (regional)
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+UID:095f2b38-e9f6-5438-bdbe-44533712abaa@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Inmaculada Concepción (regional)
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+UID:1e72a7ef-087f-5724-a782-60c2543853c4@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Día de Navidad (regional)
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+UID:a6463952-ab12-531e-b2ea-fe17f3a31346@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/es/aao_2027
+ /
+END:VEVENT
 END:VCALENDAR
