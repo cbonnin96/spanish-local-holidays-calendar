@@ -115,4 +115,108 @@ UID:cfced4bd-1af6-5163-87c9-8873cc746214@spanish-local-holidays-calendar
 DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2026
  /
 END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Cap d’Any (regional)
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+UID:59b25502-37df-50a8-a2be-2bf19f5c82ab@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Epifania del Senyor (regional)
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+UID:e63c372b-728c-54fc-bbf1-4b2ef360fcb0@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Sant Sebastià (local)
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+UID:8baf2f98-dd61-5e48-93ea-688588a49188@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Dia de les Illes Balears (regional)
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+UID:d72a456f-1921-5677-a18f-6478a0271e17@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Dijous Sant (regional)
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+UID:61f8b0f8-86fe-5fa4-b799-3850a1a1f386@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Divendres Sant (regional)
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+UID:870b3962-2d5d-5876-90ae-eec28c425bc8@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Dilluns de Pasqua (regional)
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+UID:a0eba9bf-ab53-5758-a27c-6bed4d15b2e2@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Dia del Treball (regional)
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+UID:dad2d2a1-f3ef-569c-bd32-5b48b136ddc5@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Sant Joan (local)
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+UID:a8cf6511-9f84-598b-aca5-aac3d7bf05f3@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Tots Sants (regional)
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+UID:79aab7b4-8994-5ea8-9dbd-638d6b4ae025@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Dia de la Constitució (regional)
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+UID:9a8ec668-a817-587e-8076-b8d76217ecce@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Immaculada Concepció (regional)
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+UID:5a3d5f84-5af3-545f-9033-fa4982e8c19c@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Nadal (regional)
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+UID:d33a8a6a-3008-5e07-8ded-d4f4a27c3c28@spanish-local-holidays-calendar
+DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
+ /
+END:VEVENT
 END:VCALENDAR
