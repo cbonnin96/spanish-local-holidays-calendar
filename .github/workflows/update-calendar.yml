@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Full history, so a push's changed files can be diffed below.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -37,7 +40,20 @@ jobs:
         run: python -m pytest
 
       - name: Generate calendar
-        run: python -m spanish_local_holidays_calendar
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          # On a push, regenerate only the regions whose source changed (all of
+          # them if shared code changed). The monthly and manual runs, and a
+          # push whose diff can't be computed, regenerate every region.
+          changed_files="$RUNNER_TEMP/changed-files.txt"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] \
+            && git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" > "$changed_files"; then
+            echo "Changed files:"; cat "$changed_files"
+            python -m spanish_local_holidays_calendar --changed-files "$changed_files"
+          else
+            python -m spanish_local_holidays_calendar
+          fi
 
       - name: Open PR with updated calendar if changed, and merge it
         env:
