@@ -39,7 +39,7 @@ jobs:
       - name: Generate calendar
         run: python -m spanish_local_holidays_calendar
 
-      - name: Open PR with updated calendar if changed, and auto-merge it
+      - name: Open PR with updated calendar if changed, and merge it
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -63,6 +63,15 @@ jobs:
               --head "$branch" --base main)
             pr_number=$(basename "$pr_url")
           fi
-          # --auto errors when the PR is already mergeable (no required checks), so merge directly then.
-          gh pr merge --auto --merge --delete-branch "$pr_number" \
-            || gh pr merge --merge --delete-branch "$pr_number"
+          # main has no required checks, so merge directly: --auto would wait
+          # forever for a check event that never comes. Retry because GitHub
+          # computes a just-created PR's mergeability asynchronously.
+          for attempt in 1 2 3 4 5; do
+            if gh pr merge --merge --delete-branch "$pr_number"; then
+              exit 0
+            fi
+            echo "Merge attempt $attempt failed; retrying in 5s..."
+            sleep 5
+          done
+          echo "Could not merge PR #$pr_number." >&2
+          exit 1
