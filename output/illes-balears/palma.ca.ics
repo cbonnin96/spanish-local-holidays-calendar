@@ -188,14 +188,6 @@ DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
  /
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:Festa Nacional (regional)
-DTSTART;VALUE=DATE:20271012
-DTEND;VALUE=DATE:20271013
-UID:f74e8326-b74d-5ec9-a0ff-2dfbd12add17@spanish-local-holidays-calendar
-DESCRIPTION:Source: https://www.caib.es/sites/calendarilaboral/ca/aao_2027
- /
-END:VEVENT
-BEGIN:VEVENT
 SUMMARY:Tots Sants (regional)
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
