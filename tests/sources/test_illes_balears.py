@@ -7,6 +7,7 @@ import requests
 from spanish_local_holidays_calendar.sources.base import SourceUnavailableError
 from spanish_local_holidays_calendar.sources.illes_balears import (
     SUPPORTED_LOCALES,
+    _parse_date,
     fetch_holidays,
     fetch_page,
     parse_local_holidays,
@@ -29,6 +30,12 @@ def test_parse_regional_holidays_extracts_general_list():
 
     national_day = next(h for h in holidays if h.name == "Festa Nacional")
     assert national_day.date == date(2026, 10, 12)
+
+
+@pytest.mark.parametrize("text", ["12 d'octubre", "12 d\u2019octubre"])
+def test_parse_date_handles_straight_and_typographic_apostrophes(text):
+    # CAIB's 2027 Catalan page writes National Day as "12 d&rsquo;octubre".
+    assert _parse_date(text, 2027) == date(2027, 10, 12)
 
 
 def test_parse_local_holidays_covers_every_single_entry_municipality():
