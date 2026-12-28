@@ -16,7 +16,9 @@ BASE_URL = "https://www.caib.es/sites/calendarilaboral/{locale}/aao_{year}/"
 SUPPORTED_LOCALES = frozenset({"es", "ca"})
 
 # Catalan "de" elides to "d'" before a vowel (e.g. "2 d'abril"); normalized
-# away before matching, so one dict covers both locales.
+# away before matching, so one dict covers both locales. CAIB writes that
+# apostrophe either straight (') or typographic (’, `&rsquo;`) -- even on the
+# same page -- so both must be handled, or e.g. "12 d’octubre" is dropped.
 MONTHS = {
     # Catalan
     "gener": 1,
@@ -49,7 +51,7 @@ DATE_RE = re.compile(r"(\d{1,2})\s+de\s+(\w+)", re.IGNORECASE)
 
 
 def _parse_date(text: str, year: int) -> date | None:
-    normalized = text.replace("d'", "de ")
+    normalized = re.sub(r"d['\u2019]", "de ", text)
     match = DATE_RE.search(normalized)
     if not match:
         return None
