@@ -35,7 +35,9 @@ one local "fiesta" day your city adds on top of the national/regional ones.
    "How to add a new region or city" below.
 2. **Feed generator** — turns those holidays into a valid `.ics` file.
 3. **Automation** — a monthly GitHub Action re-runs steps 1–2 and commits
-   the result, only when it actually changed.
+   the result, only when it actually changed. It also runs on a push to
+   `main` that changes the generator, and then rebuilds only the regions
+   whose source changed (every region if shared code changed).
 4. **Hosting** — the committed `.ics` files are served directly from
    GitHub's raw content URLs. No server to run.
 

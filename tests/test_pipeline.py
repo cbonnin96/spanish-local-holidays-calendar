@@ -248,3 +248,39 @@ def test_run_fails_loudly_if_locales_registry_outpaces_a_sources_support(tmp_pat
     err = capsys.readouterr().err
     assert "en" in err
     assert "doesn't support" in err
+
+
+def test_run_with_a_region_filter_regenerates_only_that_region_and_keeps_the_rest_of_the_index(tmp_path):
+    barcelona_entry = {
+        "city": "Barcelona",
+        "region": "Catalunya",
+        "locale": "ca",
+        "path": "catalunya/barcelona.ca.ics",
+        "url": f"{RAW_BASE_URL}/catalunya/barcelona.ca.ics",
+    }
+    stale_palma_entry = {**barcelona_entry, "city": "PALMA", "region": "Illes Balears", "path": "stale"}
+    (tmp_path / "index.json").write_text(json.dumps([barcelona_entry, stale_palma_entry]))
+
+    class ExplodingSource(FakeSource):
+        def fetch_holidays(self, year, municipality, locale):
+            raise AssertionError("a region outside the filter must not be fetched")
+
+    pipeline = _pipeline(
+        tmp_path,
+        cities=[PALMA, BARCELONA],
+        region_sources={"Illes Balears": FakeSource(FAKE_HOLIDAYS), "Catalunya": ExplodingSource({})},
+    )
+    pipeline.regions = frozenset({"Illes Balears"})
+
+    assert pipeline.run() == 0
+    assert (tmp_path / "illes-balears/palma.ca.ics").exists()
+    assert not (tmp_path / "catalunya").exists()
+
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert barcelona_entry in index
+    assert stale_palma_entry not in index
+    assert {(entry["city"], entry["locale"]) for entry in index} == {
+        ("Barcelona", "ca"),
+        ("PALMA", "es"),
+        ("PALMA", "ca"),
+    }

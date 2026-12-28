@@ -26,6 +26,9 @@ class CalendarPipeline:
     region_sources: dict[str, RegionSource]
     output_dir: Path
     raw_base_url: str
+    # Only regenerate cities in these regions; None means every region.
+    # Other regions' files are left untouched and keep their index entries.
+    regions: frozenset[str] | None = None
 
     def validate_sources(self) -> list[RegionSource] | None:
         """Return each city's RegionSource, in `self.cities` order, or None
@@ -87,11 +90,21 @@ class CalendarPipeline:
         that actually produced a file, so it always reflects exactly what's
         currently available -- not every configured city/locale, just the
         live ones."""
+        if self.regions is not None:
+            entries = self._kept_index_entries() + entries
         ordered = sorted(entries, key=lambda entry: (entry["region"], entry["city"], entry["locale"]))
         self.output_dir.mkdir(parents=True, exist_ok=True)
         (self.output_dir / "index.json").write_text(
             json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+
+    def _kept_index_entries(self) -> list[dict[str, str]]:
+        """Existing index entries for the regions this run doesn't regenerate."""
+        index_path = self.output_dir / "index.json"
+        if not index_path.exists():
+            return []
+        existing = json.loads(index_path.read_text(encoding="utf-8"))
+        return [entry for entry in existing if entry["region"] not in self.regions]
 
     def run(self) -> int:
         city_sources = self.validate_sources()
@@ -101,6 +114,8 @@ class CalendarPipeline:
         total_holidays = 0
         index_entries: list[dict[str, str]] = []
         for city, source in zip(self.cities, city_sources):
+            if self.regions is not None and city.region not in self.regions:
+                continue
             for locale in self.locales:
                 try:
                     holiday_count, output_path = self.generate_for_city_locale(city, locale, source)
